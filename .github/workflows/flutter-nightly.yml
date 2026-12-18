@@ -1,15 +1,23 @@
-name: Flutter Nightly Build
+name: rusttdesklanlun
 
 on:
-  schedule:
-    # schedule build every night
-    - cron: "0 0 * * *"
   workflow_dispatch:
+    inputs:
+      tur:
+        description: "normal = yalnizca baglanti kabul eder, admin = baglanabilir"
+        type: choice
+        options:
+          - normal
+          - admin
+        required: true
 
 jobs:
-  run-flutter-nightly-build:
+  build:
+    permissions:
+      contents: write
     uses: ./.github/workflows/flutter-build.yml
     secrets: inherit
     with:
       upload-artifact: true
-      upload-tag: "nightly"
+      upload-tag: "rusttdesklanlun-${{ inputs.tur }}"
+      lan-tur: ${{ inputs.tur }}
